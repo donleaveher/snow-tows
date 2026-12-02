@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Three Days, Three Rules · Google Maps Overlay",
+  "short_name": "Snow Tow Overlay",
+  "version": "0.4.0",
+  "description": "Three readable Minneapolis snow tow analyses on Google Maps: historic counts, recurring neighborhoods, and signed Day 2 versus Day 1 changes.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Toggle Minneapolis Snow Emergency layer"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/maps*",
+        "https://maps.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content.css",
+        "data/neighborhoods.geojson",
+        "data/summary.json"
+      ],
+      "matches": [
+        "https://www.google.com/*",
+        "https://maps.google.com/*"
+      ]
+    }
+  ]
+}

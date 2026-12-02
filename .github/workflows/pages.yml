@@ -1,0 +1,55 @@
+name: Deploy site to GitHub Pages
+
+# One-time setup by a repository admin: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# Pushes to main deploy the live site; the workflow can also be run manually.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Served at https://<owner>.github.io/<repo>/, so the base path follows the repository name.
+      PAGES_BASE_PATH: /${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install packages
+        run: npm ci --no-audit --no-fund
+      - name: Svelte checks
+        run: npm run check
+      - name: Data and story tests
+        run: npm run qa:research
+      - name: Build for the project subpath
+        run: npm run build
+      - name: Validate the static artifact
+        run: npm run qa:pages
+      - run: touch build/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

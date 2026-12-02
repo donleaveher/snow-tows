@@ -1,0 +1,63 @@
+/* High-level visual storytelling layer — all marks are driven by official City aggregates. */
+.fingerprint-key{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:0 0 20px;color:var(--text);font:500 12px var(--mono)}
+.fingerprint-key>span{display:flex;gap:7px;align-items:center}
+.fingerprint-key i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.fingerprint-key small{font-weight:500;color:var(--muted);margin-left:auto;font-size:12px}
+.fingerprint-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fingerprint-card{font:inherit;min-width:0;border:0;border-radius:var(--r-card);background:var(--ice);text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:14px;padding:22px 22px 18px;transition:background .18s ease,border-color .18s ease}
+.fingerprint-card:hover{background:var(--ice-2)}
+.fingerprint-card.fp-selected{box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--paper)}
+.fingerprint-top{display:flex;align-items:center;justify-content:space-between;gap:7px;font:600 17px 'Geist',sans-serif}
+.fingerprint-top span{font:600 11px 'Geist',sans-serif;color:var(--muted)}
+.fingerprint-total{font:400 48px/1 'Geist',sans-serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.fingerprint-total small{font:600 12px 'Geist',sans-serif;letter-spacing:0;color:var(--muted)}
+/* F7 Stacked Rungs, laid flat: three ordinal day segments with white seams. */
+.fingerprint-stack{display:flex;gap:2px;width:100%;height:14px;overflow:hidden;background:var(--ice-2);border-radius:99px}
+.fingerprint-stack span{display:block;min-width:0;height:100%}
+.fingerprint-shares{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-8px;color:var(--text);font-weight:700;font-size:12px;font-variant-numeric:tabular-nums}
+.fingerprint-shares span:nth-child(2){text-align:center}.fingerprint-shares span:last-child{text-align:right}
+.fingerprint-data{display:grid;grid-template-columns:.8fr 1.6fr;gap:12px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.fingerprint-data>span{display:flex;flex-direction:column;gap:7px}
+.fingerprint-data small{font:500 10.5px var(--mono);letter-spacing:.04em;color:var(--muted)}
+.fingerprint-data b{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.fingerprint-provenance{font-size:11px;color:var(--muted);margin-top:auto}
+.similarity-intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px;margin:22px 0}
+.similarity-intro h3,.sensitivity-intro h3{font:600 clamp(20px,2.3vw,26px)/1.15 'Geist',sans-serif;letter-spacing:-.03em;margin:10px 0}
+.similarity-intro p{font-size:13px;line-height:1.7;color:var(--text)}
+.comparison-matrix-panel{border-top:1px solid var(--line-soft);margin-top:27px;padding-top:3px}
+/* L16 Matrix Heat: one light blue ramp, values printed in every cell. */
+.similarity-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;background:var(--paper)}
+.similarity-matrix{width:100%;min-width:790px;border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums}
+.similarity-matrix caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.similarity-matrix th{font:500 11px var(--mono);color:var(--muted);padding:8px 5px;max-width:88px}
+.similarity-matrix th:first-child{min-width:112px;text-align:left}
+.similarity-matrix tbody th{white-space:nowrap;background:var(--ice);border-radius:6px;padding-left:10px;color:var(--ink)}
+.similarity-matrix td{padding:0}
+.similarity-matrix td button{border:2px solid transparent;border-radius:6px;display:block;width:100%;height:43px;min-width:64px;color:var(--ink);font:700 12px 'Geist',sans-serif;font-variant-numeric:tabular-nums}
+.similarity-matrix td button.sim-diagonal{color:var(--muted);font-weight:500}
+.similarity-matrix td button.sim-selected{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.similarity-matrix td button:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.similarity-legend{display:flex;gap:13px;align-items:center;margin:18px 0 4px;color:var(--text);font-size:11px;font-weight:700}
+.similarity-ramp{display:block;height:10px;width:170px;max-width:38%;border-radius:99px;background:linear-gradient(90deg,rgb(240,246,250),rgb(208,225,238) 10%,rgb(190,213,231) 25%,rgb(169,199,223) 50%,rgb(153,189,217) 75%,rgb(140,180,212))}
+.sensitivity-panel{margin-top:72px}
+.sensitivity-intro{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.sensitivity-denominator{font-size:12px;color:var(--muted);font-weight:700}
+.sensitivity-axis{display:flex;gap:0;justify-content:space-between;margin:6px 74px 0 31%;font:500 11px var(--mono);letter-spacing:.04em;color:var(--muted)}
+.sensitivity-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px}
+.sensitivity-row{appearance:none;border:0;border-radius:14px;background:var(--ice);color:var(--ink);display:grid;grid-template-columns:minmax(83px,1fr) minmax(140px,1.7fr) 55px;gap:5px;align-items:center;text-align:left;padding:7px 12px}
+.sensitivity-row:hover{background:var(--ice-2)}
+.sensitivity-row.area-active{box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--paper)}
+.sensitivity-name{font-size:12px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.sensitivity-row svg{display:block;width:100%;height:auto;overflow:visible}
+.sensitivity-delta{font:600 18px 'Geist',sans-serif;text-align:right}
+.sensitivity-delta small{font:500 9px 'Geist',sans-serif;display:block;color:var(--muted)}
+.fingerprint-card:focus-visible,.sensitivity-row:focus-visible,.similarity-matrix button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:1020px){.fingerprint-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.sensitivity-list{grid-template-columns:1fr}.sensitivity-axis{margin-left:26%;margin-right:75px}}
+@media(max-width:650px){.fingerprint-gallery{grid-template-columns:1fr}.fingerprint-key small{margin-left:0;flex-basis:100%}.similarity-intro{grid-template-columns:1fr}.fingerprint-card{padding:20px}.sensitivity-row{grid-template-columns:minmax(75px,1fr) minmax(125px,1.6fr) 43px;padding:5px}.sensitivity-axis{margin-left:26%;margin-right:42px}}
+@media(prefers-reduced-motion:reduce){.fingerprint-card{transition:none}}
+
+
+.analysis-annotation{margin:20px 0 3px;border-left:2px solid var(--accent);padding:4px 0 4px 20px;display:grid;grid-template-columns:130px 1fr;align-items:start;gap:15px}
+.analysis-annotation>b{font:500 11px var(--mono);letter-spacing:.04em;color:var(--muted);padding-top:4px}
+.analysis-annotation p{margin:0;font-size:14px;line-height:1.7;color:var(--text)}
+@media(max-width:650px){.analysis-annotation{grid-template-columns:1fr;gap:6px}}
